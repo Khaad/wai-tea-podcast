@@ -2,10 +2,20 @@
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#navigation');
   if (menu && nav) {
+    const bar = menu.closest('.nav');
     menu.hidden = false;
-    const close = () => menu.setAttribute('aria-expanded', 'false');
-    menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true')));
+    const setOpen = open => {
+      menu.setAttribute('aria-expanded', String(open));
+      if (bar) bar.classList.toggle('is-open', open);
+    };
+    const close = () => setOpen(false);
+    menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', event => { if (event.target.closest('a')) close(); });
+    document.addEventListener('click', event => {
+      if (menu.getAttribute('aria-expanded') !== 'true') return;
+      if (event.target.closest('.nav')) return;
+      close();
+    });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { close(); menu.focus(); } });
   }
   const pages = Array.from(document.querySelectorAll('.document-page'));

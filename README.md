@@ -14,13 +14,13 @@ Ouvrir http://localhost:8000. Le site peut également être ouvert directement v
 
 ## Publier sur GitHub Pages (après validation de l'équipe)
 
-1. Créer le dépôt GitHub `wai-tea-podcast` ou utiliser celui déjà créé.
-2. Copier **le contenu** du dossier (index.html doit être à la racine du dépôt, avec assets/, styles.css, script.js, note.html et .nojekyll).
-3. Committer et pousser sur la branche main.
-4. Dans Settings → Pages, sélectionner Deploy from a branch, main, / (root), puis Save.
-5. Ouvrir le lien fourni par GitHub Pages. Exemple (remplacer OWNER) : https://OWNER.github.io/wai-tea-podcast/
+Le déploiement est automatisé par GitHub Actions (`.github/workflows/deploy-pages.yml`) à chaque push sur `main`.
 
-Un dépôt public et les fichiers qui s'y trouvent sont visibles par tous. Demander l'accord de Women in AI Morocco avant de rendre public le document ou le site. Aucun déploiement n'a été effectué lors de la création de ces fichiers.
+1. Dans le dépôt GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**, puis Save.
+2. Committer et pousser `main` (ou lancer le workflow **Deploy GitHub Pages** à la main dans l’onglet Actions).
+3. Ouvrir l’URL fournie par le job de déploiement. Pour ce dépôt : https://khaad.github.io/wai-tea-podcast/
+
+Un dépôt public et les fichiers qui s'y trouvent sont visibles par tous. Demander l'accord de Women in AI Morocco avant de rendre public le document ou le site.
 
 ## Mettre à jour le contenu
 
@@ -31,6 +31,7 @@ Un dépôt public et les fichiers qui s'y trouvent sont visibles par tous. Deman
 - assets/note-conceptuelle.pdf : document original fourni, non modifié.
 - assets/pages/page-*.webp : rendus des quatre pages, consultables même sans lecteur PDF.
 - assets/wai-morocco.webp : logo extrait du PDF original.
+- assets/wai-w.png : W du logo Women in AI Morocco, utilisé dans l’en-tête.
 - assets/hero.webp : photographie illustrative générée pour ce site, ne représente pas un studio existant.
 - assets/fonts/ : polices libres DM Sans et Playfair Display, licences OFL incluses.
 
